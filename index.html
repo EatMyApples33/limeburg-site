@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Limeburg Studio</title>
+  <meta name="description" content="Limeburg Studio is an independent game studio from New Zealand making bright, cosy voxel games for Android, starting with Munch Isles.">
+  <meta name="theme-color" content="#ff9fc6">
+  <link rel="icon" href="assets/img/icon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+  <link rel="preload" href="assets/fonts/LilitaOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/img/logo-small.png" alt="" width="60" height="120">Limeburg Studio</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#games">Games</a>
+        <a href="#munchers">Munchers</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-tools">
+        <button class="sound-toggle music-toggle" type="button" aria-pressed="true" aria-label="Music" title="Music">
+          <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+          <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
+        </button>
+        <button class="sound-toggle sfx-toggle" type="button" aria-pressed="true" aria-label="Sound effects" title="Sound effects">
+          <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+          <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Bite-sized games, built block by block.</h1>
+          <p>We're Limeburg Studio, an independent game studio from New Zealand. We make bright, cosy voxel games for your phone, full of very hungry critters.</p>
+          <div class="hero-actions">
+            <a class="button" href="#games">See our games</a>
+            <a class="button ghost" href="#munchers">Meet the Munchers</a>
+          </div>
+        </div>
+
+        <div class="munch-game" id="munch-game">
+          <div class="game-top">
+            <div>
+              <h2>Try a mini Munch!</h2>
+              <p>Tap a critter: it eats the blocks of its colour at the bottom.</p>
+            </div>
+            <span class="coin-pill" title="Coins you've earned munching">
+              <img src="assets/img/food/coin.webp" alt="" width="26" height="26">
+              <span class="visually-hidden">Coins:</span><span id="coins">0</span>
+            </span>
+          </div>
+          <div class="stage" id="stage">
+            <div class="sculpture" id="sculpture" role="img" aria-label="A food sculpture made of coloured blocks"></div>
+            <div class="island" aria-hidden="true"></div>
+          </div>
+          <div class="tray" id="tray" aria-label="Critters">
+            <button class="critter-btn" type="button" data-color="r" aria-label="Send the crab: eats red blocks"><span class="dot" style="--c:#ef4a4a"></span><img src="assets/img/critters/crab.webp" alt=""></button>
+            <button class="critter-btn" type="button" data-color="p" aria-label="Send the octopus: eats pink blocks"><span class="dot" style="--c:#ff8cc3"></span><img src="assets/img/critters/octopus.webp" alt=""></button>
+            <button class="critter-btn" type="button" data-color="y" aria-label="Send the chick: eats yellow blocks"><span class="dot" style="--c:#ffd23f"></span><img src="assets/img/critters/chick.webp" alt=""></button>
+            <button class="critter-btn" type="button" data-color="b" aria-label="Send the hedgehog: eats brown blocks"><span class="dot" style="--c:#9a5a33"></span><img src="assets/img/critters/hedgehog.webp" alt=""></button>
+            <button class="critter-btn" type="button" data-color="g" aria-label="Send the frog: eats green blocks"><span class="dot" style="--c:#62c94a"></span><img src="assets/img/critters/frog.webp" alt=""></button>
+          </div>
+          <p class="game-status" id="game-status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="meadow" id="meadow" aria-label="Critters wandering in the grass"></div>
+    </div>
+
+    <section class="games" id="games">
+      <img class="float-food" src="assets/img/food/donut.webp" alt="" style="left:3%; top:90px">
+      <img class="float-food" src="assets/img/food/cupcake.webp" alt="" style="right:4%; top:40px; animation-delay:-2s">
+      <img class="float-food" src="assets/img/food/watermelon.webp" alt="" style="left:2%; bottom:120px; animation-delay:-1s">
+      <img class="float-food" src="assets/img/food/ice_cream.webp" alt="" style="right:2%; bottom:220px; animation-delay:-3s">
+      <div class="wrap">
+        <h2 class="section-title">Our games</h2>
+        <p class="section-lead">Made for phones. Fun for a few minutes on the bus, or a few hours on the couch.</p>
+
+        <!-- site:games -->
+        <article class="game" id="munchisles">
+          <div>
+            <span class="status">Coming soon to Google Play</span>
+            <h3>Munch Isles</h3>
+            <p>Hungry critters, giant food sculptures and a ticking clock. Send your critters out one by one to munch each sculpture block by block, and plan the order carefully: each one only eats its own colour, and a few sneaky decoys are hiding in the line-up.</p>
+            <ul class="features">
+              <li>Food-themed islands, from Fruit Island to Dessert Island</li>
+              <li>Puzzles where the order matters, with a perfect solution every time</li>
+              <li>Hats, critters and trails to collect and try on</li>
+              <li>Daily rewards, crates and achievements</li>
+            </ul>
+          </div>
+          <div class="phones">
+            <div class="phone"><img src="assets/img/games/munchisles-1.webp" alt="Munch Isles: levels" width="540" height="960" loading="lazy"></div>
+            <div class="phone"><img src="assets/img/games/munchisles-2.webp" alt="Munch Isles: menu" width="540" height="960" loading="lazy"></div>
+            <div class="phone"><img src="assets/img/games/munchisles-3.webp" alt="Munch Isles: level" width="540" height="960" loading="lazy"></div>
+          </div>
+        </article>
+
+        <article class="game" id="keico">
+          <div style="grid-column: 1 / -1; max-width: 62ch">
+            <span class="status dev">In development</span>
+            <h3>Kei Co</h3>
+            <p>Hop in a tiny kei car and drive over hills, rivers and tunnels from the forest all the way to space. Keep the fuel up, land your jumps and pick up coins on the way.</p>
+            <ul class="features">
+              <li>Forest, jungle, desert, volcano, city, space and more to drive through</li>
+              <li>One big journey map with roads that split and join up again</li>
+              <li>Drivers, hats and paint jobs to collect</li>
+            </ul>
+          </div>
+        </article>
+        <!-- /site:games -->
+      </div>
+    </section>
+
+    <section class="munchers" id="munchers">
+      <div class="wrap">
+        <h2 class="section-title">Meet the Munchers</h2>
+        <p class="section-lead">Every critter is built by hand, one block at a time. Give them a tap to say hi.</p>
+        <div class="muncher-grid">
+          <!-- site:munchers -->
+          <button class="muncher" type="button" data-say="Snip snip!"><img src="assets/img/critters/crab.webp" alt=""><span>Crab</span></button>
+          <button class="muncher" type="button" data-say="Bzzz!"><img src="assets/img/critters/bee.webp" alt=""><span>Bee</span></button>
+          <button class="muncher" type="button" data-say="Ribbit!"><img src="assets/img/critters/frog.webp" alt=""><span>Frog</span></button>
+          <button class="muncher" type="button" data-say="Eight arms, one snack."><img src="assets/img/critters/octopus.webp" alt=""><span>Octopus</span></button>
+          <button class="muncher" type="button" data-say="Cheep!"><img src="assets/img/critters/chick.webp" alt=""><span>Chick</span></button>
+          <button class="muncher" type="button" data-say="Woof! Snacks?"><img src="assets/img/critters/corgi.webp" alt=""><span>Corgi</span></button>
+          <button class="muncher" type="button" data-say="Quack!"><img src="assets/img/critters/duck.webp" alt=""><span>Duck</span></button>
+          <button class="muncher" type="button" data-say="Spots are in."><img src="assets/img/critters/ladybug.webp" alt=""><span>Ladybug</span></button>
+          <button class="muncher" type="button" data-say="Snuffle snuffle."><img src="assets/img/critters/hedgehog.webp" alt=""><span>Hedgehog</span></button>
+          <button class="muncher" type="button" data-say="Cool, cool."><img src="assets/img/critters/penguin.webp" alt=""><span>Penguin</span></button>
+          <button class="muncher" type="button" data-say="What does the fox eat? Cake."><img src="assets/img/critters/fox.webp" alt=""><span>Fox</span></button>
+          <button class="muncher" type="button" data-say="Mrrp."><img src="assets/img/critters/cat.webp" alt=""><span>Cat</span></button>
+          <button class="muncher" type="button" data-say="Hoo&#x27;s hungry?"><img src="assets/img/critters/owl.webp" alt=""><span>Owl</span></button>
+          <button class="muncher" type="button" data-say="Squeak!"><img src="assets/img/critters/mouse.webp" alt=""><span>Mouse</span></button>
+          <button class="muncher" type="button" data-say="I&#x27;ll get there."><img src="assets/img/critters/snail.webp" alt=""><span>Snail</span></button>
+          <button class="muncher" type="button" data-say="Beep boop. Snack mode."><img src="assets/img/critters/robot.webp" alt=""><span>Robot</span></button>
+          <button class="muncher" type="button" data-say="Squish!"><img src="assets/img/critters/gummy_bear.webp" alt=""><span>Gummy Bear</span></button>
+          <button class="muncher" type="button" data-say="Taste the rainbow."><img src="assets/img/critters/termite_rainbow.webp" alt=""><span>Rainbow Termite</span></button>
+        <!-- /site:munchers -->
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div>
+          <h2 class="section-title">About us</h2>
+          <p>Limeburg Studio is the game studio of Limeburg Limited, a company registered in New Zealand. We design and build our games ourselves, from the critters and islands to the music and menus.</p>
+          <p>Our games are free to play, with optional ads and optional in-app purchases. We like to keep things fair, so you can always see the odds before you open a crate.</p>
+        </div>
+        <div class="about-art" aria-hidden="true">
+          <img src="assets/img/critters/fox.webp" alt="">
+          <img class="tower" src="assets/img/logo.png" alt="">
+          <img src="assets/img/critters/corgi.webp" alt="">
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-lead">Questions, feedback, or need help with one of our games? Get in touch. Tell us which game and which phone you're using, and we'll get back to you.</p>
+        <div class="contact-card">
+          <dl>
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:limeburg.limited@gmail.com">limeburg.limited@gmail.com</a></dd>
+            </div>
+            <div>
+              <dt>Address</dt>
+              <dd>Limeburg Limited<br>Suite 1600, Level 1, 6 Johnsonville Road<br>Johnsonville, Wellington 6037, New Zealand</dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd><a href="tel:+64273275337">027 327 5337</a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; 2026 Limeburg Limited. Limeburg Studio is a trading name of Limeburg Limited.</span>
+      <nav aria-label="Legal">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="delete-data.html">Delete your data</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
